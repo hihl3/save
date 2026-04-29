@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>어린왕자 도서관</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="library-mode">
+    <div id="background-elements">
+        <div class="stars prince-only"></div>
+        <div class="twinkling prince-only"></div>
+        <div class="library-bg library-only">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+            <div class="shape shape4"></div>
+        </div>
+    </div>
+    
+    <!-- School Library Home -->
+    <div id="school-library-home" class="app-container active">
+        <div class="library-header">
+            <h1 class="rainbow-text">🌈 꿈이 자라는 학교 도서관 🎈</h1>
+            <p class="subtitle">오늘은 어떤 세계로 모험을 떠나볼까요?</p>
+        </div>
+        <div class="book-grid">
+            <div class="book-card little-prince-book" id="btn-little-prince">
+                <div class="book-cover">
+                    <div class="book-spine"></div>
+                    <h2>어린왕자</h2>
+                    <span class="icon">⭐</span>
+                </div>
+            </div>
+            <div class="book-card dummy-book book-red" id="btn-snow-white">
+                <div class="book-cover">
+                    <div class="book-spine"></div>
+                    <h2>백설공주</h2>
+                    <span class="icon">🍎</span>
+                </div>
+            </div>
+            <div class="book-card dummy-book book-green" id="btn-peter-pan">
+                <div class="book-cover">
+                    <div class="book-spine"></div>
+                    <h2>피터팬</h2>
+                    <span class="icon">🧚‍♂️</span>
+                </div>
+            </div>
+            <div class="book-card dummy-book book-blue" id="btn-mermaid">
+                <div class="book-cover">
+                    <div class="book-spine"></div>
+                    <h2>인어공주</h2>
+                    <span class="icon">🧜‍♀️</span>
+                </div>
+            </div>
+            <div class="book-card dummy-book book-purple" id="btn-alice">
+                <div class="book-cover">
+                    <div class="book-spine"></div>
+                    <h2>이상한 나라의 앨리스</h2>
+                    <span class="icon">🐰</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Little Prince App -->
+    <div id="little-prince-app" class="app-container" style="display: none;">
+        <header>
+            <button class="back-btn btn-back-library">⬅ 도서관 홈</button>
+            <h1>어린왕자와 함께하는 도서관</h1>
+        <nav>
+            <button class="nav-btn active" data-target="story">스토리</button>
+            <button class="nav-btn" data-target="chatbot">챗봇</button>
+            <button class="nav-btn" data-target="game">게임</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Story Section -->
+        <section id="story" class="content-section active">
+            <h2>어린왕자 이야기 요약</h2>
+            <div class="story-content">
+                <div class="story-card">
+                    <h3>사하라 사막에서의 만남</h3>
+                    <p>비행기 고장으로 사막에 불시착한 나는 어느 날 이상한 꼬마를 만났어요. "양 한 마리만 그려줘!" 꼬마는 바로 소행성 B612에서 온 어린왕자였죠.</p>
+                </div>
+                <div class="story-card">
+                    <h3>장미와 소행성 B612</h3>
+                    <p>어린왕자의 별에는 아름답지만 까다로운 장미 한 송이가 있었어요. 어린왕자는 장미를 사랑했지만, 그녀의 변덕에 지쳐 여행을 떠나게 되었어요.</p>
+                </div>
+                <div class="story-card">
+                    <h3>여우의 가르침</h3>
+                    <p>지구에서 여우를 만난 어린왕자는 중요한 비밀을 깨달아요. "가장 중요한 건 눈에 보이지 않아. 네 장미가 소중한 이유는 네가 장미를 위해 들인 시간 때문이야."</p>
+                </div>
+                <div class="story-card">
+                    <h3>이별과 별이 된 왕자</h3>
+                    <p>자신의 별과 장미에 대한 책임을 깨달은 어린왕자는, 다시 돌아가기 위해 뱀의 도움을 받아 지구를 떠나 밤하늘의 빛나는 별이 되었답니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chatbot Section -->
+        <section id="chatbot" class="content-section">
+            <h2>어린왕자와 대화하기</h2>
+            <div class="chat-container" id="chat-container">
+                <div class="chat-box" id="chat-box">
+                    <div class="message bot">안녕! 나는 B612에서 온 어린왕자야. 내 이야기가 궁금하다면 언제든 물어봐.</div>
+                </div>
+                <div class="quick-replies">
+                    <button class="quick-btn">메뉴 추천해줘!</button>
+                    <button class="quick-btn">장미는 잘 있어?</button>
+                    <button class="quick-btn">여우의 비밀은 뭐야?</button>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="어린왕자에게 질문해보세요...">
+                    <button id="send-btn">전송</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Section -->
+        <section id="game" class="content-section">
+            <h2>어린왕자 미니게임</h2>
+            <div class="game-select-nav">
+                <button class="game-btn active" data-game="star-game-wrapper">별 잡기 게임</button>
+                <button class="game-btn" data-game="quiz-game-wrapper">스토리 O/X 퀴즈</button>
+            </div>
+            
+            <div id="star-game-wrapper" class="sub-game-section active">
+                <p>하늘에서 떨어지는 별들을 클릭해서 잡아주세요! 장미를 잡으면 추가 점수가 있어요!</p>
+                <div class="game-info">
+                    <span>점수: <strong id="score">0</strong></span>
+                    <span>시간: <strong id="time">30</strong>초</span>
+                </div>
+                <div class="game-container" id="game-container">
+                    <div class="start-screen" id="start-screen">
+                        <button id="start-game-btn">게임 시작!</button>
+                    </div>
+                    <div class="game-over-screen" id="game-over-screen" style="display: none;">
+                        <h3>게임 종료!</h3>
+                        <p>최종 점수: <span id="final-score">0</span></p>
+                        <button id="restart-game-btn">다시 하기</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quiz-game-wrapper" class="sub-game-section">
+                <p>어린왕자 이야기를 얼마나 잘 알고 있나요? O/X 퀴즈를 풀어보세요!</p>
+                <div class="game-container quiz-box" id="quiz-container">
+                    <div class="start-screen" id="quiz-start-screen">
+                        <button id="start-quiz-btn">퀴즈 시작!</button>
+                    </div>
+                    <div class="quiz-play-screen" id="quiz-play-screen" style="display: none;">
+                        <span class="quiz-progress" id="quiz-progress">문제 1/5</span>
+                        <h3 id="quiz-question">질문이 여기에 표시됩니다.</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option-btn" data-answer="O">O (맞다)</button>
+                            <button class="quiz-option-btn" data-answer="X">X (아니다)</button>
+                        </div>
+                        <p id="quiz-feedback" class="quiz-feedback"></p>
+                    </div>
+                    <div class="game-over-screen" id="quiz-over-screen" style="display: none;">
+                        <h3>퀴즈 완료!</h3>
+                        <p>맞힌 개수: <span id="quiz-score">0</span> / 5</p>
+                        <p id="quiz-final-message"></p>
+                        <button id="restart-quiz-btn">다시 풀기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <!-- Snow White App -->
+    <div id="snow-white-app" class="app-container" style="display: none;">
+        <header>
+            <button class="back-btn btn-back-library">⬅ 도서관 홈</button>
+            <h1>백설공주와 일곱 난쟁이</h1>
+            <nav>
+                <button class="nav-btn active" data-target="story-snow">스토리</button>
+                <button class="nav-btn" data-target="chatbot-snow">챗봇</button>
+                <button class="nav-btn" data-target="quiz-snow">퀴즈</button>
+            </nav>
+        </header>
+        <main>
+            <section id="story-snow" class="content-section active">
+                <h2>백설공주 이야기 요약</h2>
+                <div class="story-content">
+                    <div class="story-card">
+                        <h3>거울아 거울아</h3>
+                        <p>새 왕비는 매일 마법의 거울에게 세상에서 누가 제일 예쁜지 물었어요. 어느 날 거울이 백설공주라고 대답하자 왕비는 화가 났어요.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>일곱 난쟁이의 숲</h3>
+                        <p>왕비를 피해 도망친 백설공주는 깊은 숲 속에서 일곱 난쟁이의 오두막을 발견하고 그들과 함께 살게 되었어요.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>독사과</h3>
+                        <p>할머니로 변장한 왕비가 찾아와 백설공주에게 독사과를 먹였어요. 공주는 깊은 잠에 빠지고 말았죠.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>진정한 사랑의 키스</h3>
+                        <p>이웃 나라의 왕자님이 잠든 공주를 발견하고 입맞춤을 하자 공주가 깨어났어요. 두 사람은 행복하게 살았답니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chatbot Section -->
+            <section id="chatbot-snow" class="content-section book-chatbot">
+                <h2>백설공주와 대화하기</h2>
+                <div class="chat-container">
+                    <div class="chat-box">
+                        <div class="message bot">안녕! 나는 백설공주야. 일곱 난쟁이들과 함께 지내고 있어. 무엇이든 물어봐!</div>
+                    </div>
+                    <div class="quick-replies">
+                        <button class="quick-btn">사과는 맛있었어?</button>
+                        <button class="quick-btn">난쟁이들은 친절해?</button>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="백설공주에게 질문해보세요...">
+                        <button class="send-btn">전송</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz-snow" class="content-section book-quiz">
+                <h2>백설공주 O/X 퀴즈</h2>
+                <div class="game-container quiz-box">
+                    <div class="start-screen quiz-start-screen">
+                        <button class="start-quiz-btn">퀴즈 시작!</button>
+                    </div>
+                    <div class="quiz-play-screen" style="display: none;">
+                        <span class="quiz-progress">문제 1/5</span>
+                        <h3 class="quiz-question">질문이 여기에 표시됩니다.</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option-btn" data-answer="O">O (맞다)</button>
+                            <button class="quiz-option-btn" data-answer="X">X (아니다)</button>
+                        </div>
+                        <p class="quiz-feedback"></p>
+                    </div>
+                    <div class="game-over-screen quiz-over-screen" style="display: none;">
+                        <h3>퀴즈 완료!</h3>
+                        <p>맞힌 개수: <span class="quiz-score">0</span> / 5</p>
+                        <p class="quiz-final-message"></p>
+                        <button class="restart-quiz-btn">다시 풀기</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Peter Pan App -->
+    <div id="peter-pan-app" class="app-container" style="display: none;">
+        <header>
+            <button class="back-btn btn-back-library">⬅ 도서관 홈</button>
+            <h1>피터팬과 네버랜드</h1>
+            <nav>
+                <button class="nav-btn active" data-target="story-peter">스토리</button>
+                <button class="nav-btn" data-target="chatbot-peter">챗봇</button>
+                <button class="nav-btn" data-target="quiz-peter">퀴즈</button>
+            </nav>
+        </header>
+        <main>
+            <section id="story-peter" class="content-section active">
+                <h2>피터팬 이야기 요약</h2>
+                <div class="story-content">
+                    <div class="story-card">
+                        <h3>그림자를 찾아서</h3>
+                        <p>웬디의 방에 그림자를 찾으러 온 피터팬. 웬디가 그림자를 꿰매주자 피터팬은 아이들을 네버랜드로 초대해요.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>하늘을 나는 마법</h3>
+                        <p>요정 팅커벨의 가루를 맞고 기분 좋은 생각을 하자 아이들은 하늘을 날 수 있게 되었어요. 두 번째 별을 향해 출발!</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>후크 선장과의 결투</h3>
+                        <p>네버랜드의 악당 후크 선장과 해적들이 웬디와 아이들을 납치했지만, 피터팬이 멋지게 그들을 구해냈어요.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>집으로 돌아온 아이들</h3>
+                        <p>다시 집으로 돌아온 웬디와 동생들. 창밖으로 네버랜드를 향해 날아가는 피터팬의 모습을 보며 작별 인사를 나누었어요.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chatbot Section -->
+            <section id="chatbot-peter" class="content-section book-chatbot">
+                <h2>피터팬과 대화하기</h2>
+                <div class="chat-container">
+                    <div class="chat-box">
+                        <div class="message bot">안녕! 나는 어른이 되지 않는 소년, 피터팬이야. 네버랜드로 같이 갈래?</div>
+                    </div>
+                    <div class="quick-replies">
+                        <button class="quick-btn">어떻게 하늘을 날아?</button>
+                        <button class="quick-btn">후크 선장은 무서워?</button>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="피터팬에게 질문해보세요...">
+                        <button class="send-btn">전송</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz-peter" class="content-section book-quiz">
+                <h2>피터팬 O/X 퀴즈</h2>
+                <div class="game-container quiz-box">
+                    <div class="start-screen quiz-start-screen">
+                        <button class="start-quiz-btn">퀴즈 시작!</button>
+                    </div>
+                    <div class="quiz-play-screen" style="display: none;">
+                        <span class="quiz-progress">문제 1/5</span>
+                        <h3 class="quiz-question">질문이 여기에 표시됩니다.</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option-btn" data-answer="O">O (맞다)</button>
+                            <button class="quiz-option-btn" data-answer="X">X (아니다)</button>
+                        </div>
+                        <p class="quiz-feedback"></p>
+                    </div>
+                    <div class="game-over-screen quiz-over-screen" style="display: none;">
+                        <h3>퀴즈 완료!</h3>
+                        <p>맞힌 개수: <span class="quiz-score">0</span> / 5</p>
+                        <p class="quiz-final-message"></p>
+                        <button class="restart-quiz-btn">다시 풀기</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- The Little Mermaid App -->
+    <div id="mermaid-app" class="app-container" style="display: none;">
+        <header>
+            <button class="back-btn btn-back-library">⬅ 도서관 홈</button>
+            <h1>인어공주</h1>
+            <nav>
+                <button class="nav-btn active" data-target="story-mermaid">스토리</button>
+                <button class="nav-btn" data-target="chatbot-mermaid">챗봇</button>
+                <button class="nav-btn" data-target="quiz-mermaid">퀴즈</button>
+            </nav>
+        </header>
+        <main>
+            <section id="story-mermaid" class="content-section active">
+                <h2>인어공주 이야기 요약</h2>
+                <div class="story-content">
+                    <div class="story-card">
+                        <h3>바다 밖 세상을 꿈꾸며</h3>
+                        <p>바다 밑 왕국의 막내 공주는 바다 위 세상을 동경했어요. 15살 생일날 드디어 물 위로 올라간 공주는 한 왕자님을 보게 됩니다.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>왕자님을 구하다</h3>
+                        <p>갑작스러운 폭풍우로 배가 난파되자, 인어공주는 바다에 빠진 왕자님을 구하고 해변에 눕혀두었어요.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>마녀와의 위험한 거래</h3>
+                        <p>인간이 되고 싶은 공주는 바다 마녀를 찾아가 자신의 아름다운 목소리를 주고 두 다리를 얻었어요.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>물거품이 된 사랑</h3>
+                        <p>하지만 왕자는 다른 공주와 결혼하게 되고, 인어공주는 왕자를 찌르지 못하고 바다에 몸을 던져 아름다운 물거품이 되었답니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chatbot Section -->
+            <section id="chatbot-mermaid" class="content-section book-chatbot">
+                <h2>인어공주와 대화하기</h2>
+                <div class="chat-container">
+                    <div class="chat-box">
+                        <div class="message bot">안녕! 나는 깊은 바다 밑에서 온 인어공주야. 바다 밖 세상은 정말 신기해!</div>
+                    </div>
+                    <div class="quick-replies">
+                        <button class="quick-btn">왕자님은 멋있어?</button>
+                        <button class="quick-btn">마녀는 무서웠니?</button>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="인어공주에게 질문해보세요...">
+                        <button class="send-btn">전송</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz-mermaid" class="content-section book-quiz">
+                <h2>인어공주 O/X 퀴즈</h2>
+                <div class="game-container quiz-box">
+                    <div class="start-screen quiz-start-screen">
+                        <button class="start-quiz-btn">퀴즈 시작!</button>
+                    </div>
+                    <div class="quiz-play-screen" style="display: none;">
+                        <span class="quiz-progress">문제 1/5</span>
+                        <h3 class="quiz-question">질문이 여기에 표시됩니다.</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option-btn" data-answer="O">O (맞다)</button>
+                            <button class="quiz-option-btn" data-answer="X">X (아니다)</button>
+                        </div>
+                        <p class="quiz-feedback"></p>
+                    </div>
+                    <div class="game-over-screen quiz-over-screen" style="display: none;">
+                        <h3>퀴즈 완료!</h3>
+                        <p>맞힌 개수: <span class="quiz-score">0</span> / 5</p>
+                        <p class="quiz-final-message"></p>
+                        <button class="restart-quiz-btn">다시 풀기</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Alice App -->
+    <div id="alice-app" class="app-container" style="display: none;">
+        <header>
+            <button class="back-btn btn-back-library">⬅ 도서관 홈</button>
+            <h1>이상한 나라의 앨리스</h1>
+            <nav>
+                <button class="nav-btn active" data-target="story-alice">스토리</button>
+                <button class="nav-btn" data-target="chatbot-alice">챗봇</button>
+                <button class="nav-btn" data-target="quiz-alice">퀴즈</button>
+            </nav>
+        </header>
+        <main>
+            <section id="story-alice" class="content-section active">
+                <h2>이상한 나라의 앨리스 이야기 요약</h2>
+                <div class="story-content">
+                    <div class="story-card">
+                        <h3>토끼 굴 속으로</h3>
+                        <p>시계를 보며 헐레벌떡 뛰어가는 하얀 토끼를 따라 앨리스는 깊은 토끼 굴 속으로 떨어졌어요.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>커졌다 작아졌다</h3>
+                        <p>이상한 나라에 도착한 앨리스는 마법의 약을 마시고 몸이 커지기도 하고 작아지기도 하면서 신기한 모험을 시작해요.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>모자 장수와의 다과회</h3>
+                        <p>항상 티타임인 모자 장수와 3월의 토끼를 만나 이상하고 엉뚱한 수수께끼 대화를 나누게 되었어요.</p>
+                    </div>
+                    <div class="story-card">
+                        <h3>하트 여왕의 재판</h3>
+                        <p>"저 놈의 목을 쳐라!" 무서운 하트 여왕의 엉터리 재판에서 도망치다 깨어보니, 모든 것은 앨리스의 꿈이었답니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chatbot Section -->
+            <section id="chatbot-alice" class="content-section book-chatbot">
+                <h2>앨리스와 대화하기</h2>
+                <div class="chat-container">
+                    <div class="chat-box">
+                        <div class="message bot">안녕! 나는 앨리스야. 이상한 나라에서 겪은 재미있는 모험 이야기를 해줄게!</div>
+                    </div>
+                    <div class="quick-replies">
+                        <button class="quick-btn">하얀 토끼는 찾았어?</button>
+                        <button class="quick-btn">다과회는 어땠어?</button>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="앨리스에게 질문해보세요...">
+                        <button class="send-btn">전송</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz-alice" class="content-section book-quiz">
+                <h2>이상한 나라의 앨리스 O/X 퀴즈</h2>
+                <div class="game-container quiz-box">
+                    <div class="start-screen quiz-start-screen">
+                        <button class="start-quiz-btn">퀴즈 시작!</button>
+                    </div>
+                    <div class="quiz-play-screen" style="display: none;">
+                        <span class="quiz-progress">문제 1/5</span>
+                        <h3 class="quiz-question">질문이 여기에 표시됩니다.</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option-btn" data-answer="O">O (맞다)</button>
+                            <button class="quiz-option-btn" data-answer="X">X (아니다)</button>
+                        </div>
+                        <p class="quiz-feedback"></p>
+                    </div>
+                    <div class="game-over-screen quiz-over-screen" style="display: none;">
+                        <h3>퀴즈 완료!</h3>
+                        <p>맞힌 개수: <span class="quiz-score">0</span> / 5</p>
+                        <p class="quiz-final-message"></p>
+                        <button class="restart-quiz-btn">다시 풀기</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
